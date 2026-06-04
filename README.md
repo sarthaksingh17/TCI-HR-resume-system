@@ -12,6 +12,8 @@ An AI-powered candidate evaluation pipeline built with **LangGraph**. Upload a J
  # #
  
 LIVE TUTORIAL-https://drive.google.com/file/d/1C37gkVc8gwJrTzJvsCiRacYWeabwYiH2/view?usp=sharing
+
+Live Link - https://shortlisting-agent.streamlit.app/
 ---
 
 ## Table of Contents
