@@ -13,7 +13,7 @@ An AI-powered candidate evaluation pipeline built with **LangGraph**. Upload a J
  
 LIVE TUTORIAL-https://drive.google.com/file/d/1C37gkVc8gwJrTzJvsCiRacYWeabwYiH2/view?usp=sharing
 
-Live Link - https://shortlisting-agent.streamlit.app/
+Live Link -[ https://shortlisting-agent.streamlit.app/](https://tci-hr-resume-system-z3xs8dw4bpewtvtmg6lqug.streamlit.app/)
 ---
 
 ## Table of Contents
