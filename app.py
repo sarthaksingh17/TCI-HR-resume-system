@@ -69,8 +69,29 @@ def main():
     st.caption("AI-powered candidate evaluation with LangGraph • Groq • sentence-transformers")
     st.divider()
 
-    # ── Sidebar: File Uploads ────────────────────────────
+    # ── Sidebar: Settings & Uploads ──────────────────────
     with st.sidebar:
+        st.header("🔑 API Settings")
+        api_key = st.text_input(
+            "Groq API Key", 
+            type="password", 
+            placeholder="gsk_...", 
+            value=os.getenv("GROQ_API_KEY", "")
+        )
+        
+        with st.expander("Need your own API key?"):
+            st.markdown(
+                "1. Go to the [Groq Console](https://console.groq.com/keys).\n"
+                "2. Sign in or create a free account.\n"
+                "3. Click **Create API Key**.\n"
+                "4. Copy the key and paste it in the field above."
+            )
+            
+        if api_key:
+            os.environ["GROQ_API_KEY"] = api_key
+            
+        st.divider()
+        
         st.header("📁 Upload Files")
         st.subheader("1. Job Description")
         jd_file = st.file_uploader("Upload JD (PDF, DOCX, or TXT)", type=["pdf", "docx", "txt"], key="jd_upload")
@@ -82,7 +103,7 @@ def main():
         linkedin_files = st.file_uploader("Upload LinkedIn JSON exports", type=["json"], accept_multiple_files=True, key="linkedin_upload")
 
         st.divider()
-        run_btn = st.button("🚀 Run Pipeline", type="primary", use_container_width=True, disabled=not (jd_file and resume_files))
+        run_btn = st.button("🚀 Run Pipeline", type="primary", use_container_width=True, disabled=not (jd_file and resume_files and api_key))
 
     if run_btn:
         _run_pipeline(jd_file, resume_files, linkedin_files)
